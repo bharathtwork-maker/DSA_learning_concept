@@ -16,10 +16,10 @@ double findMedianSortedArrays(vector<int>& nums1, vector<int>& nums2) {
         int cut1 = (low + high) / 2;
         int cut2 = (n1 + n2 + 1) / 2 - cut1;
 
-        int left1 = (cut1 == 0) ? INT_MIN : nums1[cut1 - 1];
-        int left2 = (cut2 == 0) ? INT_MIN : nums2[cut2 - 1];
+        int left1 = (cut1 == 0) ? INT_MIN : nums1[cut1 - 1];   //edge case if cut1 or cut2 's left is 0 then we assign with INT-MIN
+        int left2 = (cut2 == 0) ? INT_MIN : nums2[cut2 - 1]; 
 
-        int right1 = (cut1 == n1) ? INT_MAX : nums1[cut1];
+        int right1 = (cut1 == n1) ? INT_MAX : nums1[cut1];  //edge case if cut1 or cut2's right is 0 then we assign to INT_MAX
         int right2 = (cut2 == n2) ? INT_MAX : nums2[cut2];
 
         if (left1 <= right2 && left2 <= right1) {
